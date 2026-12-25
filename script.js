@@ -42,7 +42,7 @@ function preparePdfLoadOptions(url) {
 const PDF_URL = getPdfUrlFromQuery();
 
 const DPR = Math.max(1, window.devicePixelRatio || 1);
-const BASELINE = 1.0;
+const BASELINE = 0.8;
 const UI_MIN = 0.5;
 const UI_MAX = 3.0;
 const KEEP_NEIGHBOR = 1;
