@@ -288,7 +288,7 @@ document.getElementById('fit-width').addEventListener('click', ()=>{
     const containerStyle = window.getComputedStyle(container);
     const padLeft = parseFloat(containerStyle.paddingLeft) || 0;
     const padRight = parseFloat(containerStyle.paddingRight) || 0;
-    const avail = Math.min(900, container.clientWidth - padLeft - padRight);
+    const avail = container.clientWidth - padLeft - padRight;
     const actualDesired = avail / vp.width;
     uiScale = clamp( +(actualDesired / BASELINE).toFixed(3), UI_MIN, UI_MAX );
     updateZoomUI();
