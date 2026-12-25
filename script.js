@@ -304,7 +304,7 @@ const darkModeBtn = document.getElementById('dark-mode');
 darkModeBtn.addEventListener('click', ()=>{
   isDarkMode = !isDarkMode;
   document.body.classList.toggle('dark-mode');
-  darkModeBtn.innerHTML = isDarkMode ? '☀️' : '🌙';
+  darkModeBtn.querySelector('img').src = isDarkMode ? 'icons/sun-fill.svg' : 'icons/moon-fill.svg';
 });
 
 /* ====== Load PDF ====== */

@@ -40,6 +40,11 @@ body {
 .btn:active {
     transform: scale(0.98);
 }
+.btn img {
+    width: 1.1em;
+    height: 1.1em;
+    filter: invert(1);
+}
 input[type="number"] {
     width: 3.2rem;
     padding: 6px;
