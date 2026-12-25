@@ -66,7 +66,7 @@ const container = document.getElementById('pdf-container');
 
 function actualScaleFromUi(ui){ return ui * BASELINE; }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
-function updateZoomUI(){ zoomLevelEl.textContent = Math.round(uiScale * 100) + '%'; }
+function updateZoomUI(){ zoomLevelEl.textContent = Math.round(actualScaleFromUi(uiScale) * 100) + '%'; }
 
 /* ====== Build shells ====== */
 function buildShells(n){
@@ -220,7 +220,7 @@ function smoothZoom(newUi,focalPage=null,focalFraction=0.5){
     info.canvas.style.transformOrigin='0 0';
     info.canvas.style.transform=`scale(${factor})`;
   });
-  zoomLevelEl.textContent = Math.round(newUi*100) + '%';
+  zoomLevelEl.textContent = Math.round(actualScaleFromUi(newUi)*100) + '%';
 
   clearTimeout(smoothZoomTimer);
   smoothZoomTimer=setTimeout(()=>{
