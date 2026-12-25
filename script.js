@@ -63,6 +63,7 @@ const pageNumInput = document.getElementById('page-num');
 const zoomLevelEl = document.getElementById('zoom-level');
 const visiblePageEl = document.getElementById('visible-page');
 const container = document.getElementById('pdf-container');
+const scrollIndicator = document.getElementById('scroll-indicator');
 
 function actualScaleFromUi(ui){ return ui * BASELINE; }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
@@ -181,8 +182,11 @@ function ensureAround(center, preserveFocus=null){
 }
 
 /* ====== Visible page detect (rAF) ====== */
-let rafScroll=null;
+let rafScroll=null,scrollHideTimer=null;
 container.addEventListener('scroll', ()=>{
+  scrollIndicator.classList.add('show');
+  clearTimeout(scrollHideTimer);
+  scrollHideTimer=setTimeout(()=>{ scrollIndicator.classList.remove('show'); }, 800);
   if(rafScroll) cancelAnimationFrame(rafScroll);
   rafScroll=requestAnimationFrame(()=>{
     rafScroll=null;

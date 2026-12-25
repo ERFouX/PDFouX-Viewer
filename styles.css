@@ -104,9 +104,9 @@ input[type="number"] {
 
 .scroll-indicator {
     position: fixed;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
     padding: 8px 10px;
